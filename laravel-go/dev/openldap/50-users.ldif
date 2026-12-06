@@ -1,0 +1,854 @@
+dn: ou=departments,dc=example,dc=org
+objectClass: organizationalUnit
+ou: departments
+
+dn: ou=engineering,ou=departments,dc=example,dc=org
+objectClass: organizationalUnit
+ou: engineering
+description: Engineering department
+
+dn: ou=sales,ou=departments,dc=example,dc=org
+objectClass: organizationalUnit
+ou: sales
+description: Sales department
+
+dn: ou=finance,ou=departments,dc=example,dc=org
+objectClass: organizationalUnit
+ou: finance
+description: Finance department
+
+dn: ou=hr,ou=departments,dc=example,dc=org
+objectClass: organizationalUnit
+ou: hr
+description: HR department
+
+dn: ou=operations,ou=departments,dc=example,dc=org
+objectClass: organizationalUnit
+ou: operations
+description: Operations department
+
+dn: uid=user01,ou=engineering,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user01
+cn: Engineering User 01
+sn: User01
+givenName: User01
+mail: user01@example.org
+title: Engineer
+departmentNumber: ENG
+employeeNumber: E0001
+userPassword: test123
+
+dn: uid=user02,ou=engineering,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user02
+cn: Engineering User 02
+sn: User02
+givenName: User02
+mail: user02@example.org
+title: Engineer
+departmentNumber: ENG
+employeeNumber: E0002
+userPassword: test123
+
+dn: uid=user03,ou=engineering,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user03
+cn: Engineering User 03
+sn: User03
+givenName: User03
+mail: user03@example.org
+title: Engineer
+departmentNumber: ENG
+employeeNumber: E0003
+userPassword: test123
+
+dn: uid=user04,ou=engineering,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user04
+cn: Engineering User 04
+sn: User04
+givenName: User04
+mail: user04@example.org
+title: Engineer
+departmentNumber: ENG
+employeeNumber: E0004
+userPassword: test123
+
+dn: uid=user05,ou=engineering,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user05
+cn: Engineering User 05
+sn: User05
+givenName: User05
+mail: user05@example.org
+title: Engineer
+departmentNumber: ENG
+employeeNumber: E0005
+userPassword: test123
+
+dn: uid=user06,ou=engineering,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user06
+cn: Engineering User 06
+sn: User06
+givenName: User06
+mail: user06@example.org
+title: Engineer
+departmentNumber: ENG
+employeeNumber: E0006
+userPassword: test123
+
+dn: uid=user07,ou=engineering,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user07
+cn: Engineering User 07
+sn: User07
+givenName: User07
+mail: user07@example.org
+title: Engineer
+departmentNumber: ENG
+employeeNumber: E0007
+userPassword: test123
+
+dn: uid=user08,ou=engineering,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user08
+cn: Engineering User 08
+sn: User08
+givenName: User08
+mail: user08@example.org
+title: Engineer
+departmentNumber: ENG
+employeeNumber: E0008
+userPassword: test123
+
+dn: uid=user09,ou=engineering,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user09
+cn: Engineering User 09
+sn: User09
+givenName: User09
+mail: user09@example.org
+title: Engineer
+departmentNumber: ENG
+employeeNumber: E0009
+userPassword: test123
+
+dn: uid=user10,ou=engineering,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user10
+cn: Engineering User 10
+sn: User10
+givenName: User10
+mail: user10@example.org
+title: Engineer
+departmentNumber: ENG
+employeeNumber: E0010
+userPassword: test123
+
+dn: uid=user11,ou=sales,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user11
+cn: Sales User 11
+sn: User11
+givenName: User11
+mail: user11@example.org
+title: Sales Specialist
+departmentNumber: SAL
+employeeNumber: E0011
+userPassword: test123
+
+dn: uid=user12,ou=sales,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user12
+cn: Sales User 12
+sn: User12
+givenName: User12
+mail: user12@example.org
+title: Sales Specialist
+departmentNumber: SAL
+employeeNumber: E0012
+userPassword: test123
+
+dn: uid=user13,ou=sales,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user13
+cn: Sales User 13
+sn: User13
+givenName: User13
+mail: user13@example.org
+title: Sales Specialist
+departmentNumber: SAL
+employeeNumber: E0013
+userPassword: test123
+
+dn: uid=user14,ou=sales,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user14
+cn: Sales User 14
+sn: User14
+givenName: User14
+mail: user14@example.org
+title: Sales Specialist
+departmentNumber: SAL
+employeeNumber: E0014
+userPassword: test123
+
+dn: uid=user15,ou=sales,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user15
+cn: Sales User 15
+sn: User15
+givenName: User15
+mail: user15@example.org
+title: Sales Specialist
+departmentNumber: SAL
+employeeNumber: E0015
+userPassword: test123
+
+dn: uid=user16,ou=sales,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user16
+cn: Sales User 16
+sn: User16
+givenName: User16
+mail: user16@example.org
+title: Sales Specialist
+departmentNumber: SAL
+employeeNumber: E0016
+userPassword: test123
+
+dn: uid=user17,ou=sales,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user17
+cn: Sales User 17
+sn: User17
+givenName: User17
+mail: user17@example.org
+title: Sales Specialist
+departmentNumber: SAL
+employeeNumber: E0017
+userPassword: test123
+
+dn: uid=user18,ou=sales,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user18
+cn: Sales User 18
+sn: User18
+givenName: User18
+mail: user18@example.org
+title: Sales Specialist
+departmentNumber: SAL
+employeeNumber: E0018
+userPassword: test123
+
+dn: uid=user19,ou=sales,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user19
+cn: Sales User 19
+sn: User19
+givenName: User19
+mail: user19@example.org
+title: Sales Specialist
+departmentNumber: SAL
+employeeNumber: E0019
+userPassword: test123
+
+dn: uid=user20,ou=sales,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user20
+cn: Sales User 20
+sn: User20
+givenName: User20
+mail: user20@example.org
+title: Sales Specialist
+departmentNumber: SAL
+employeeNumber: E0020
+userPassword: test123
+
+dn: uid=user21,ou=finance,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user21
+cn: Finance User 21
+sn: User21
+givenName: User21
+mail: user21@example.org
+title: Finance Specialist
+departmentNumber: FIN
+employeeNumber: E0021
+userPassword: test123
+
+dn: uid=user22,ou=finance,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user22
+cn: Finance User 22
+sn: User22
+givenName: User22
+mail: user22@example.org
+title: Finance Specialist
+departmentNumber: FIN
+employeeNumber: E0022
+userPassword: test123
+
+dn: uid=user23,ou=finance,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user23
+cn: Finance User 23
+sn: User23
+givenName: User23
+mail: user23@example.org
+title: Finance Specialist
+departmentNumber: FIN
+employeeNumber: E0023
+userPassword: test123
+
+dn: uid=user24,ou=finance,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user24
+cn: Finance User 24
+sn: User24
+givenName: User24
+mail: user24@example.org
+title: Finance Specialist
+departmentNumber: FIN
+employeeNumber: E0024
+userPassword: test123
+
+dn: uid=user25,ou=finance,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user25
+cn: Finance User 25
+sn: User25
+givenName: User25
+mail: user25@example.org
+title: Finance Specialist
+departmentNumber: FIN
+employeeNumber: E0025
+userPassword: test123
+
+dn: uid=user26,ou=finance,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user26
+cn: Finance User 26
+sn: User26
+givenName: User26
+mail: user26@example.org
+title: Finance Specialist
+departmentNumber: FIN
+employeeNumber: E0026
+userPassword: test123
+
+dn: uid=user27,ou=finance,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user27
+cn: Finance User 27
+sn: User27
+givenName: User27
+mail: user27@example.org
+title: Finance Specialist
+departmentNumber: FIN
+employeeNumber: E0027
+userPassword: test123
+
+dn: uid=user28,ou=finance,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user28
+cn: Finance User 28
+sn: User28
+givenName: User28
+mail: user28@example.org
+title: Finance Specialist
+departmentNumber: FIN
+employeeNumber: E0028
+userPassword: test123
+
+dn: uid=user29,ou=finance,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user29
+cn: Finance User 29
+sn: User29
+givenName: User29
+mail: user29@example.org
+title: Finance Specialist
+departmentNumber: FIN
+employeeNumber: E0029
+userPassword: test123
+
+dn: uid=user30,ou=finance,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user30
+cn: Finance User 30
+sn: User30
+givenName: User30
+mail: user30@example.org
+title: Finance Specialist
+departmentNumber: FIN
+employeeNumber: E0030
+userPassword: test123
+
+dn: uid=user31,ou=hr,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user31
+cn: HR User 31
+sn: User31
+givenName: User31
+mail: user31@example.org
+title: HR Specialist
+departmentNumber: HR
+employeeNumber: E0031
+userPassword: test123
+
+dn: uid=user32,ou=hr,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user32
+cn: HR User 32
+sn: User32
+givenName: User32
+mail: user32@example.org
+title: HR Specialist
+departmentNumber: HR
+employeeNumber: E0032
+userPassword: test123
+
+dn: uid=user33,ou=hr,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user33
+cn: HR User 33
+sn: User33
+givenName: User33
+mail: user33@example.org
+title: HR Specialist
+departmentNumber: HR
+employeeNumber: E0033
+userPassword: test123
+
+dn: uid=user34,ou=hr,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user34
+cn: HR User 34
+sn: User34
+givenName: User34
+mail: user34@example.org
+title: HR Specialist
+departmentNumber: HR
+employeeNumber: E0034
+userPassword: test123
+
+dn: uid=user35,ou=hr,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user35
+cn: HR User 35
+sn: User35
+givenName: User35
+mail: user35@example.org
+title: HR Specialist
+departmentNumber: HR
+employeeNumber: E0035
+userPassword: test123
+
+dn: uid=user36,ou=hr,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user36
+cn: HR User 36
+sn: User36
+givenName: User36
+mail: user36@example.org
+title: HR Specialist
+departmentNumber: HR
+employeeNumber: E0036
+userPassword: test123
+
+dn: uid=user37,ou=hr,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user37
+cn: HR User 37
+sn: User37
+givenName: User37
+mail: user37@example.org
+title: HR Specialist
+departmentNumber: HR
+employeeNumber: E0037
+userPassword: test123
+
+dn: uid=user38,ou=hr,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user38
+cn: HR User 38
+sn: User38
+givenName: User38
+mail: user38@example.org
+title: HR Specialist
+departmentNumber: HR
+employeeNumber: E0038
+userPassword: test123
+
+dn: uid=user39,ou=hr,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user39
+cn: HR User 39
+sn: User39
+givenName: User39
+mail: user39@example.org
+title: HR Specialist
+departmentNumber: HR
+employeeNumber: E0039
+userPassword: test123
+
+dn: uid=user40,ou=hr,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user40
+cn: HR User 40
+sn: User40
+givenName: User40
+mail: user40@example.org
+title: HR Specialist
+departmentNumber: HR
+employeeNumber: E0040
+userPassword: test123
+
+dn: uid=user41,ou=operations,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user41
+cn: Operations User 41
+sn: User41
+givenName: User41
+mail: user41@example.org
+title: Operations Specialist
+departmentNumber: OPS
+employeeNumber: E0041
+userPassword: test123
+
+dn: uid=user42,ou=operations,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user42
+cn: Operations User 42
+sn: User42
+givenName: User42
+mail: user42@example.org
+title: Operations Specialist
+departmentNumber: OPS
+employeeNumber: E0042
+userPassword: test123
+
+dn: uid=user43,ou=operations,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user43
+cn: Operations User 43
+sn: User43
+givenName: User43
+mail: user43@example.org
+title: Operations Specialist
+departmentNumber: OPS
+employeeNumber: E0043
+userPassword: test123
+
+dn: uid=user44,ou=operations,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user44
+cn: Operations User 44
+sn: User44
+givenName: User44
+mail: user44@example.org
+title: Operations Specialist
+departmentNumber: OPS
+employeeNumber: E0044
+userPassword: test123
+
+dn: uid=user45,ou=operations,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user45
+cn: Operations User 45
+sn: User45
+givenName: User45
+mail: user45@example.org
+title: Operations Specialist
+departmentNumber: OPS
+employeeNumber: E0045
+userPassword: test123
+
+dn: uid=user46,ou=operations,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user46
+cn: Operations User 46
+sn: User46
+givenName: User46
+mail: user46@example.org
+title: Operations Specialist
+departmentNumber: OPS
+employeeNumber: E0046
+userPassword: test123
+
+dn: uid=user47,ou=operations,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user47
+cn: Operations User 47
+sn: User47
+givenName: User47
+mail: user47@example.org
+title: Operations Specialist
+departmentNumber: OPS
+employeeNumber: E0047
+userPassword: test123
+
+dn: uid=user48,ou=operations,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user48
+cn: Operations User 48
+sn: User48
+givenName: User48
+mail: user48@example.org
+title: Operations Specialist
+departmentNumber: OPS
+employeeNumber: E0048
+userPassword: test123
+
+dn: uid=user49,ou=operations,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user49
+cn: Operations User 49
+sn: User49
+givenName: User49
+mail: user49@example.org
+title: Operations Specialist
+departmentNumber: OPS
+employeeNumber: E0049
+userPassword: test123
+
+dn: uid=user50,ou=operations,ou=departments,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: user50
+cn: Operations User 50
+sn: User50
+givenName: User50
+mail: user50@example.org
+title: Operations Specialist
+departmentNumber: OPS
+employeeNumber: E0050
+userPassword: test123
+
+dn: ou=groups,dc=example,dc=org
+objectClass: organizationalUnit
+ou: groups
+
+dn: cn=engineering,ou=groups,dc=example,dc=org
+objectClass: groupOfUniqueNames
+cn: engineering
+description: Engineering department members
+uniqueMember: uid=user01,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user02,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user03,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user04,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user05,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user06,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user07,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user08,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user09,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user10,ou=engineering,ou=departments,dc=example,dc=org
+
+dn: cn=sales,ou=groups,dc=example,dc=org
+objectClass: groupOfUniqueNames
+cn: sales
+description: Sales department members
+uniqueMember: uid=user11,ou=sales,ou=departments,dc=example,dc=org
+uniqueMember: uid=user12,ou=sales,ou=departments,dc=example,dc=org
+uniqueMember: uid=user13,ou=sales,ou=departments,dc=example,dc=org
+uniqueMember: uid=user14,ou=sales,ou=departments,dc=example,dc=org
+uniqueMember: uid=user15,ou=sales,ou=departments,dc=example,dc=org
+uniqueMember: uid=user16,ou=sales,ou=departments,dc=example,dc=org
+uniqueMember: uid=user17,ou=sales,ou=departments,dc=example,dc=org
+uniqueMember: uid=user18,ou=sales,ou=departments,dc=example,dc=org
+uniqueMember: uid=user19,ou=sales,ou=departments,dc=example,dc=org
+uniqueMember: uid=user20,ou=sales,ou=departments,dc=example,dc=org
+
+dn: cn=finance,ou=groups,dc=example,dc=org
+objectClass: groupOfUniqueNames
+cn: finance
+description: Finance department members
+uniqueMember: uid=user21,ou=finance,ou=departments,dc=example,dc=org
+uniqueMember: uid=user22,ou=finance,ou=departments,dc=example,dc=org
+uniqueMember: uid=user23,ou=finance,ou=departments,dc=example,dc=org
+uniqueMember: uid=user24,ou=finance,ou=departments,dc=example,dc=org
+uniqueMember: uid=user25,ou=finance,ou=departments,dc=example,dc=org
+uniqueMember: uid=user26,ou=finance,ou=departments,dc=example,dc=org
+uniqueMember: uid=user27,ou=finance,ou=departments,dc=example,dc=org
+uniqueMember: uid=user28,ou=finance,ou=departments,dc=example,dc=org
+uniqueMember: uid=user29,ou=finance,ou=departments,dc=example,dc=org
+uniqueMember: uid=user30,ou=finance,ou=departments,dc=example,dc=org
+
+dn: cn=hr,ou=groups,dc=example,dc=org
+objectClass: groupOfUniqueNames
+cn: hr
+description: HR department members
+uniqueMember: uid=user31,ou=hr,ou=departments,dc=example,dc=org
+uniqueMember: uid=user32,ou=hr,ou=departments,dc=example,dc=org
+uniqueMember: uid=user33,ou=hr,ou=departments,dc=example,dc=org
+uniqueMember: uid=user34,ou=hr,ou=departments,dc=example,dc=org
+uniqueMember: uid=user35,ou=hr,ou=departments,dc=example,dc=org
+uniqueMember: uid=user36,ou=hr,ou=departments,dc=example,dc=org
+uniqueMember: uid=user37,ou=hr,ou=departments,dc=example,dc=org
+uniqueMember: uid=user38,ou=hr,ou=departments,dc=example,dc=org
+uniqueMember: uid=user39,ou=hr,ou=departments,dc=example,dc=org
+uniqueMember: uid=user40,ou=hr,ou=departments,dc=example,dc=org
+
+dn: cn=operations,ou=groups,dc=example,dc=org
+objectClass: groupOfUniqueNames
+cn: operations
+description: Operations department members
+uniqueMember: uid=user41,ou=operations,ou=departments,dc=example,dc=org
+uniqueMember: uid=user42,ou=operations,ou=departments,dc=example,dc=org
+uniqueMember: uid=user43,ou=operations,ou=departments,dc=example,dc=org
+uniqueMember: uid=user44,ou=operations,ou=departments,dc=example,dc=org
+uniqueMember: uid=user45,ou=operations,ou=departments,dc=example,dc=org
+uniqueMember: uid=user46,ou=operations,ou=departments,dc=example,dc=org
+uniqueMember: uid=user47,ou=operations,ou=departments,dc=example,dc=org
+uniqueMember: uid=user48,ou=operations,ou=departments,dc=example,dc=org
+uniqueMember: uid=user49,ou=operations,ou=departments,dc=example,dc=org
+uniqueMember: uid=user50,ou=operations,ou=departments,dc=example,dc=org
+
+dn: cn=all-staff,ou=groups,dc=example,dc=org
+objectClass: groupOfUniqueNames
+cn: all-staff
+description: All staff
+uniqueMember: uid=user01,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user02,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user03,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user04,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user05,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user06,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user07,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user08,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user09,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user10,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user11,ou=sales,ou=departments,dc=example,dc=org
+uniqueMember: uid=user12,ou=sales,ou=departments,dc=example,dc=org
+uniqueMember: uid=user13,ou=sales,ou=departments,dc=example,dc=org
+uniqueMember: uid=user14,ou=sales,ou=departments,dc=example,dc=org
+uniqueMember: uid=user15,ou=sales,ou=departments,dc=example,dc=org
+uniqueMember: uid=user16,ou=sales,ou=departments,dc=example,dc=org
+uniqueMember: uid=user17,ou=sales,ou=departments,dc=example,dc=org
+uniqueMember: uid=user18,ou=sales,ou=departments,dc=example,dc=org
+uniqueMember: uid=user19,ou=sales,ou=departments,dc=example,dc=org
+uniqueMember: uid=user20,ou=sales,ou=departments,dc=example,dc=org
+uniqueMember: uid=user21,ou=finance,ou=departments,dc=example,dc=org
+uniqueMember: uid=user22,ou=finance,ou=departments,dc=example,dc=org
+uniqueMember: uid=user23,ou=finance,ou=departments,dc=example,dc=org
+uniqueMember: uid=user24,ou=finance,ou=departments,dc=example,dc=org
+uniqueMember: uid=user25,ou=finance,ou=departments,dc=example,dc=org
+uniqueMember: uid=user26,ou=finance,ou=departments,dc=example,dc=org
+uniqueMember: uid=user27,ou=finance,ou=departments,dc=example,dc=org
+uniqueMember: uid=user28,ou=finance,ou=departments,dc=example,dc=org
+uniqueMember: uid=user29,ou=finance,ou=departments,dc=example,dc=org
+uniqueMember: uid=user30,ou=finance,ou=departments,dc=example,dc=org
+uniqueMember: uid=user31,ou=hr,ou=departments,dc=example,dc=org
+uniqueMember: uid=user32,ou=hr,ou=departments,dc=example,dc=org
+uniqueMember: uid=user33,ou=hr,ou=departments,dc=example,dc=org
+uniqueMember: uid=user34,ou=hr,ou=departments,dc=example,dc=org
+uniqueMember: uid=user35,ou=hr,ou=departments,dc=example,dc=org
+uniqueMember: uid=user36,ou=hr,ou=departments,dc=example,dc=org
+uniqueMember: uid=user37,ou=hr,ou=departments,dc=example,dc=org
+uniqueMember: uid=user38,ou=hr,ou=departments,dc=example,dc=org
+uniqueMember: uid=user39,ou=hr,ou=departments,dc=example,dc=org
+uniqueMember: uid=user40,ou=hr,ou=departments,dc=example,dc=org
+uniqueMember: uid=user41,ou=operations,ou=departments,dc=example,dc=org
+uniqueMember: uid=user42,ou=operations,ou=departments,dc=example,dc=org
+uniqueMember: uid=user43,ou=operations,ou=departments,dc=example,dc=org
+uniqueMember: uid=user44,ou=operations,ou=departments,dc=example,dc=org
+uniqueMember: uid=user45,ou=operations,ou=departments,dc=example,dc=org
+uniqueMember: uid=user46,ou=operations,ou=departments,dc=example,dc=org
+uniqueMember: uid=user47,ou=operations,ou=departments,dc=example,dc=org
+uniqueMember: uid=user48,ou=operations,ou=departments,dc=example,dc=org
+uniqueMember: uid=user49,ou=operations,ou=departments,dc=example,dc=org
+uniqueMember: uid=user50,ou=operations,ou=departments,dc=example,dc=org
+
+dn: cn=project-atlas,ou=groups,dc=example,dc=org
+objectClass: groupOfUniqueNames
+cn: project-atlas
+description: Project Atlas
+uniqueMember: uid=user01,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user02,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user03,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user04,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user05,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user06,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user07,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user08,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user09,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user10,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user11,ou=sales,ou=departments,dc=example,dc=org
+uniqueMember: uid=user12,ou=sales,ou=departments,dc=example,dc=org
+uniqueMember: uid=user13,ou=sales,ou=departments,dc=example,dc=org
+uniqueMember: uid=user14,ou=sales,ou=departments,dc=example,dc=org
+uniqueMember: uid=user15,ou=sales,ou=departments,dc=example,dc=org
+
+dn: cn=project-orion,ou=groups,dc=example,dc=org
+objectClass: groupOfUniqueNames
+cn: project-orion
+description: Project Orion
+uniqueMember: uid=user10,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user11,ou=sales,ou=departments,dc=example,dc=org
+uniqueMember: uid=user12,ou=sales,ou=departments,dc=example,dc=org
+uniqueMember: uid=user13,ou=sales,ou=departments,dc=example,dc=org
+uniqueMember: uid=user14,ou=sales,ou=departments,dc=example,dc=org
+uniqueMember: uid=user15,ou=sales,ou=departments,dc=example,dc=org
+uniqueMember: uid=user16,ou=sales,ou=departments,dc=example,dc=org
+uniqueMember: uid=user17,ou=sales,ou=departments,dc=example,dc=org
+uniqueMember: uid=user18,ou=sales,ou=departments,dc=example,dc=org
+uniqueMember: uid=user19,ou=sales,ou=departments,dc=example,dc=org
+uniqueMember: uid=user20,ou=sales,ou=departments,dc=example,dc=org
+uniqueMember: uid=user21,ou=finance,ou=departments,dc=example,dc=org
+uniqueMember: uid=user22,ou=finance,ou=departments,dc=example,dc=org
+uniqueMember: uid=user23,ou=finance,ou=departments,dc=example,dc=org
+uniqueMember: uid=user24,ou=finance,ou=departments,dc=example,dc=org
+uniqueMember: uid=user25,ou=finance,ou=departments,dc=example,dc=org
+
+dn: cn=vpn-users,ou=groups,dc=example,dc=org
+objectClass: groupOfUniqueNames
+cn: vpn-users
+description: VPN users
+uniqueMember: uid=user01,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user02,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user03,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user04,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user05,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user06,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user07,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user08,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user09,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user10,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user41,ou=operations,ou=departments,dc=example,dc=org
+uniqueMember: uid=user42,ou=operations,ou=departments,dc=example,dc=org
+uniqueMember: uid=user43,ou=operations,ou=departments,dc=example,dc=org
+uniqueMember: uid=user44,ou=operations,ou=departments,dc=example,dc=org
+uniqueMember: uid=user45,ou=operations,ou=departments,dc=example,dc=org
+uniqueMember: uid=user46,ou=operations,ou=departments,dc=example,dc=org
+uniqueMember: uid=user47,ou=operations,ou=departments,dc=example,dc=org
+uniqueMember: uid=user48,ou=operations,ou=departments,dc=example,dc=org
+uniqueMember: uid=user49,ou=operations,ou=departments,dc=example,dc=org
+uniqueMember: uid=user50,ou=operations,ou=departments,dc=example,dc=org
+
+dn: cn=oncall,ou=groups,dc=example,dc=org
+objectClass: groupOfUniqueNames
+cn: oncall
+description: On-call rotation
+uniqueMember: uid=user01,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user02,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user03,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user04,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user05,ou=engineering,ou=departments,dc=example,dc=org
+uniqueMember: uid=user41,ou=operations,ou=departments,dc=example,dc=org
+uniqueMember: uid=user42,ou=operations,ou=departments,dc=example,dc=org
+uniqueMember: uid=user43,ou=operations,ou=departments,dc=example,dc=org
+uniqueMember: uid=user44,ou=operations,ou=departments,dc=example,dc=org
+uniqueMember: uid=user45,ou=operations,ou=departments,dc=example,dc=org
+
+dn: cn=audit,ou=groups,dc=example,dc=org
+objectClass: groupOfUniqueNames
+cn: audit
+description: Audit group
+uniqueMember: uid=user21,ou=finance,ou=departments,dc=example,dc=org
+uniqueMember: uid=user22,ou=finance,ou=departments,dc=example,dc=org
+uniqueMember: uid=user23,ou=finance,ou=departments,dc=example,dc=org
+uniqueMember: uid=user24,ou=finance,ou=departments,dc=example,dc=org
+uniqueMember: uid=user25,ou=finance,ou=departments,dc=example,dc=org
+

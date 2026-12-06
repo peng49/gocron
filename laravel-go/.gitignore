@@ -1,0 +1,23 @@
+/app
+/app.exe
+/gocron.exe
+/*.exe~
+/node_modules
+/public/build
+/storage/logs/*
+!/storage/logs/.gitignore
+/storage/framework/sessions/*
+!/storage/framework/sessions/.gitignore
+/storage/app/private/*
+!/storage/app/private/.gitignore
+/storage/app/public/*
+!/storage/app/public/.gitignore
+.env
+.air.toml
+
+# Keep the new module's lock files even though the legacy root ignores them.
+!go.sum
+!package-lock.json
+
+# Build output for the local test node container
+/dev/gocron-node/gocron-node

@@ -1,0 +1,58 @@
+# gocron · Laravel Go
+
+## Stack
+
+- Backend: Laravel Go (`go.laravel.com v0.2.0`), Go 1.27+, MySQL.
+- Frontend: Vue 3 + Element Plus + TypeScript + Pinia + Vite, served as a standalone SPA.
+- Agent: the legacy `gocron-node` binary and gRPC protocol are reused unchanged.
+
+## Conventions
+
+- The Go module is `app`; imports start with `app/`.
+- `bootstrap/app.go` wires routes, views, database drivers, migrations, seeders, jobs, listeners, schedule, and services.
+- HTTP handlers live in `handlers/<resource>/` and expose `Index`, `Detail`/`Show`, `Store`, `Update`, `Remove`, and resource actions.
+- Models live in `models/<model>.go`, one file per model, with an `ID` field and `TableName()`.
+- Domain integrations live in their own package, not in `services/`:
+  - `ldap/` — LDAP settings and authentication.
+  - `settings/` — `setting` table helpers.
+  - `audit/` — operation-log middleware.
+  - `scheduler/` — dynamic cron scheduler and task execution.
+  - `processmonitor/` — process-worker reconciliation.
+  - `rpc/` — gRPC client and generated protocol.
+- `services.Services` holds shared dependencies wired once at startup.
+- Web routes live in `routes/web.go`, API routes in `routes/api.go`, channel authorizers in `routes/channels.go`.
+
+## Legacy compatibility
+
+These are deliberate deviations from the default skeleton:
+
+- Existing MySQL tables are used as-is; migrations and schema dumps are empty.
+- Passwords remain `md5(password + salt)` so existing users can log in.
+- Authentication uses the existing `Auth-Token` JWT header instead of session auth.
+- The frontend is a standalone Vue SPA instead of Inertia.
+- Dynamic scheduled tasks are stored in the `task` table and run by `cron:work`, not by the code-defined `Schedule`.
+
+Do not change these without a migration/rollout plan.
+
+## Commands
+
+```powershell
+go build -o gocron.exe .
+npm run build
+npm run check
+go test ./...
+
+.\gocron.exe                 # Web/API
+.\gocron.exe cron:work       # Dynamic task scheduler
+.\gocron.exe process:monitor # Process worker reconciliation
+```
+
+## Testing
+
+- Unit tests live beside their packages, e.g. `auth/password_test.go`, `audit/operatelog_test.go`.
+- Feature tests live in `tests/feature` and use `tests.New(t)`, which builds `bootstrap.Options()` with an in-memory SQLite database.
+- Do not run feature tests against a production MySQL database.
+
+## Migration phase
+
+The legacy backend still lives at the repository root. Do not delete it until the new version has passed sign-off and the migration to the root directory is explicitly approved.

@@ -1,0 +1,23 @@
+services:
+  openldap:
+    image: osixia/openldap:1.5.0
+    container_name: gocron-openldap
+    command: --copy-service
+    environment:
+      LDAP_ORGANISATION: Example Inc
+      LDAP_DOMAIN: example.org
+      LDAP_ADMIN_PASSWORD: admin
+      LDAP_CONFIG_PASSWORD: config
+      LDAP_TLS: "false"
+    ports:
+      - "389:389"
+    volumes:
+      - ./openldap/bootstrap.ldif:/container/service/slapd/assets/config/bootstrap/ldif/custom/50-bootstrap.ldif:ro
+
+  gocron-node:
+    build:
+      context: ./gocron-node
+    container_name: gocron-node-test
+    ports:
+      - "5921:5921"
+    restart: unless-stopped
