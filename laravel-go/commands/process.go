@@ -6,7 +6,7 @@ import (
 
 	"go.laravel.com/console"
 
-	"app/processmonitor"
+	"app/support/processmonitor"
 )
 
 type ProcessMonitor struct{}

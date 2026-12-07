@@ -1,13 +1,14 @@
 package bootstrap
 
 import (
+	"log/slog"
+
 	laravel "go.laravel.com"
 	"go.laravel.com/db"
 	"go.laravel.com/db/mysql"
 	"go.laravel.com/db/sqlite"
 	"go.laravel.com/web"
 
-	"app/api"
 	"app/commands"
 	"app/database/migrations"
 	"app/database/schema"
@@ -17,6 +18,7 @@ import (
 	"app/resources"
 	"app/routes"
 	"app/services"
+	"app/support/api"
 )
 
 func Options() laravel.Options {
@@ -45,5 +47,6 @@ func Options() laravel.Options {
 
 // renderError keeps the JSON envelope the legacy frontend expects.
 func renderError(r *web.Request, err error) *web.Response {
+	slog.ErrorContext(r, "未处理的服务端错误", "method", r.Method, "path", r.URL.Path, "error", err)
 	return api.Failure(api.CodeServer, "服务器内部错误, 请稍后再试")
 }

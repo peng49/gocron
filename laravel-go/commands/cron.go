@@ -5,7 +5,7 @@ import (
 
 	"go.laravel.com/console"
 
-	"app/scheduler"
+	"app/support/scheduler"
 )
 
 type CronWork struct{}

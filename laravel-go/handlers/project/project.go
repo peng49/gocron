@@ -1,103 +1,47 @@
 package project
 
 import (
-	"strings"
-	"time"
-
-	"go.laravel.com/db"
 	"go.laravel.com/web"
 
-	"app/api"
-	authsvc "app/auth"
+	"app/actions"
 	"app/models"
-	"app/scheduler"
+	"app/support/api"
+	authsvc "app/support/auth"
 )
 
-type projectForm struct {
-	ID      int    `json:"id"`
-	Name    string `json:"name"`
-	Code    string `json:"code"`
-	Remark  string `json:"remark"`
-	HostIDs string `json:"host_ids"`
-}
-
 func Index(r *web.Request) *web.Response {
-	_, pageSize, offset := api.Page(r)
-	q := db.Table("project")
-	if name := api.QueryString(r, "name"); name != "" {
-		q = q.WhereRaw("name LIKE ?", "%"+name+"%")
+	page, pageSize, _ := api.Page(r)
+	filter := models.ProjectFilter{
+		Page:     page,
+		PageSize: pageSize,
+		Name:     api.QueryString(r, "name"),
 	}
-	total, _ := q.Count(r)
-	projects, err := q.OrderByDesc("id").Limit(pageSize).Offset(offset).Get[models.Project](r)
+	list, total, err := actions.ListProjects(r, filter)
 	if err != nil {
 		return api.CommonFailure("加载失败")
 	}
-	for i := range projects {
-		projects[i].Hosts = projectHosts(r, projects[i].ID)
-	}
-	return api.Success("加载成功", map[string]any{"total": total, "projects": projects})
+	return api.Success("加载成功", map[string]any{"total": total, "projects": list})
 }
 
 func All(r *web.Request) *web.Response {
-	projects, err := db.Table("project").OrderByDesc("id").Get[models.Project](r)
+	list, err := actions.AllProjects(r)
 	if err != nil {
 		return api.CommonFailure("加载失败")
 	}
-	return api.Success("成功", map[string]any{"projects": projects})
+	return api.Success("成功", map[string]any{"projects": list})
 }
 
 func Store(r *web.Request) *web.Response {
-	var form projectForm
+	var form actions.ProjectForm
 	if err := r.BindInto(&form); err != nil {
 		return api.CommonFailure("表单验证失败")
 	}
-	form.Name = strings.TrimSpace(form.Name)
-	form.Code = strings.TrimSpace(form.Code)
-	if form.Name == "" || form.Code == "" {
-		return api.CommonFailure("名称和编码不能为空")
-	}
 	claims := authsvc.From(r.Context())
-	now := time.Now()
-	if form.ID == 0 {
-		id, err := db.Table("project").InsertGetID(r, db.Values{
-			"name":           form.Name,
-			"code":           form.Code,
-			"remark":         form.Remark,
-			"created_at":     now,
-			"create_user_id": claims.UID,
-			"updated_at":     now,
-			"update_user_id": claims.UID,
-		})
-		if err != nil {
-			return api.CommonFailure("操作失败:" + err.Error())
-		}
-		form.ID = int(id)
-	} else {
-		_, err := db.Table("project").Where("id", "=", form.ID).Update(r, db.Values{
-			"name":           form.Name,
-			"code":           form.Code,
-			"remark":         form.Remark,
-			"updated_at":     now,
-			"update_user_id": claims.UID,
-		})
-		if err != nil {
-			return api.CommonFailure("操作失败:" + err.Error())
-		}
+	if claims == nil {
+		return api.Failure(api.CodeAuth, "认证失败")
 	}
-
-	_, _ = db.Table("project_host").Where("project_id", "=", form.ID).Delete(r)
-	for _, hostID := range api.SplitInts(form.HostIDs) {
-		_ = db.Table("project_host").Insert(r, db.Values{
-			"project_id": form.ID,
-			"host_id":    hostID,
-		})
+	if err := actions.SaveProject(r, form, claims.UID); err != nil {
+		return api.FailureFrom(err, "操作失败")
 	}
-	scheduler.ReloadProjectTasks(r, form.ID)
 	return api.Success("操作成功", nil)
-}
-
-func projectHosts(r *web.Request, projectID int) []models.Host {
-	hosts, _ := db.Select[models.Host](r,
-		"select h.* from host h inner join project_host ph on ph.host_id = h.id where ph.project_id = ? order by h.id", projectID)
-	return hosts
 }

@@ -13,7 +13,6 @@
 /storage/app/public/*
 !/storage/app/public/.gitignore
 .env
-.air.toml
 
 # Keep the new module's lock files even though the legacy root ignores them.
 !go.sum

@@ -4,8 +4,6 @@ import (
 	"go.laravel.com/config"
 	"go.laravel.com/routing"
 
-	"app/audit"
-	"app/auth"
 	authhandler "app/handlers/auth"
 	"app/handlers/dashboard"
 	"app/handlers/host"
@@ -16,18 +14,19 @@ import (
 	"app/handlers/task"
 	"app/handlers/tasklog"
 	"app/handlers/user"
+	"app/middleware"
 )
 
 func API(route *routing.Router, cfg *config.Config) {
 	// Every non-GET API request is written to operate_log, including login.
-	logged := route.Middleware(audit.OperateLog{})
+	logged := route.Middleware(middleware.OperateLog{})
 
 	// Public endpoints.
 	logged.Get("/install/status", install.Status)
 	logged.Post("/user/login", authhandler.Login)
 
 	// Any logged-in user.
-	authed := logged.Middleware(auth.Middleware{})
+	authed := logged.Middleware(middleware.Auth{})
 	authed.Get("/dashboard", dashboard.Index)
 	authed.Post("/user/editMyPassword", authhandler.UpdateMyPassword)
 
@@ -47,7 +46,7 @@ func API(route *routing.Router, cfg *config.Config) {
 	authed.Get("/process/{id}", process.Get)
 
 	// Admin-only endpoints.
-	admin := authed.Middleware(auth.RequireAdmin{})
+	admin := authed.Middleware(middleware.RequireAdmin{})
 	admin.Get("/user", user.Index)
 	admin.Get("/user/{id}", user.Detail)
 	admin.Post("/user/store", user.Store)

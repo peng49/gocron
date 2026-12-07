@@ -106,31 +106,39 @@ LDAP 配置可直接在“系统管理 → 登录认证”页面填写。
 ```text
 bootstrap/             Laravel Go 应用装配
 routes/                Web/API/Channels 路由
-handlers/<resource>/   按资源拆分的 HTTP handlers
-models/<model>.go      一模型一文件
-settings/              setting 表读写
-ldap/                  LDAP 配置与认证
-audit/                 操作日志中间件
-scheduler/             动态任务调度与任务执行
-processmonitor/        进程 worker 巡检
-rpc/                   复用旧版 gRPC proto + 客户端池
-services/              启动时组装的共享依赖
+handlers/<resource>/   按资源拆分的 HTTP handlers，只做参数绑定和响应
+actions/               领域动作，一域一文件（tasks.go、projects.go 等）
+models/<model>.go      一模型一文件；表名、SQL、CRUD、关联查询只在这里
+services/              启动时组装的共享依赖容器
+middleware/            Auth、RequireAdmin、操作日志中间件
+support/api/           旧版 JSON envelope 与请求参数辅助函数
+support/auth/          JWT、密码哈希、claims context
+support/ldap/          LDAP 配置与认证
+support/scheduler/     动态任务调度与任务执行
+support/processmonitor/进程 worker 巡检
+support/rpc/           复用旧版 gRPC proto + 客户端池
 commands/              cron:work、process:monitor 等命令
 database/              migrations/schema/seeders/factories（兼容旧库，当前为空）
-tests/                 feature 测试与测试应用构建
+tests/                 feature 测试、架构约束测试与测试应用构建
 resources/js/          Vue 3 前端源码
 resources/views/       SPA 外壳
 public/build/          Vite 构建产物
 ```
 
+## 第三方内容
+
+`.agents/` 开发辅助技能复制自 Laravel Go example，采用 MIT License，版权声明见 `LICENSE.md`。
+
 ## 规范对齐说明
 
-- Handler 按资源分包，路由里使用 `task.Index`、`user.Store` 这种形式。
-- Model 一模型一文件，可空字段用指针，显式 `db` tag 对应旧表字段。
-- LDAP、settings、audit、scheduler、processmonitor 都是独立领域包，`services` 只做共享依赖装配。
+- Handler 按资源分包，路由里使用 `task.Index`、`user.Store` 这种形式；handler 只做参数绑定、调用 action/model、返回 envelope。
+- 业务逻辑在 `actions/`，使用包级函数，不建零字段 `Service{}`；多步写入的事务也在 action 中。
+- Model 一模型一文件，可空字段用指针，显式 `db` tag 对应旧表字段；表名和 SQL 只允许出现在 `models/`。
+- 简单单表读取可以由 handler 直接调用 model；跨表、事务、scheduler/rpc 调用走 `actions/`。
+- `services/` 只做共享依赖装配；基础设施在 `support/`；HTTP 中间件在 `middleware/`。
 - `bootstrap.Options` 已接入 `Migrations/Schema/Seeders/Jobs/Listeners/Schedule/Services`，并自定义错误渲染保持旧前端 `{code,message,data}` 契约。
 - RPC 和调度执行显式传递 `context.Context`，不再使用 `context.Background()`。
-- 测试：`go test ./...`，包含 auth、audit、scheduler 单元测试和 `/up` feature 测试；feature 测试使用内存 SQLite。
+- 测试：`go test ./...`，包含 auth、middleware、scheduler 单元测试、架构约束测试和 `/up` feature 测试；feature 测试使用内存 SQLite。
 - 前端检查：`npm run check`（等价 `vue-tsc --noEmit`）。
 
 以下是为兼容旧系统保留的有意偏离，不是遗漏：

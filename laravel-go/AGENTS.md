@@ -10,16 +10,21 @@
 
 - The Go module is `app`; imports start with `app/`.
 - `bootstrap/app.go` wires routes, views, database drivers, migrations, seeders, jobs, listeners, schedule, and services.
-- HTTP handlers live in `handlers/<resource>/` and expose `Index`, `Detail`/`Show`, `Store`, `Update`, `Remove`, and resource actions.
-- Models live in `models/<model>.go`, one file per model, with an `ID` field and `TableName()`.
-- Domain integrations live in their own package, not in `services/`:
-  - `ldap/` — LDAP settings and authentication.
-  - `settings/` — `setting` table helpers.
-  - `audit/` — operation-log middleware.
-  - `scheduler/` — dynamic cron scheduler and task execution.
-  - `processmonitor/` — process-worker reconciliation.
-  - `rpc/` — gRPC client and generated protocol.
-- `services.Services` holds shared dependencies wired once at startup.
+- Layering is `handler → actions → models`:
+  - `handlers/<resource>/` only binds HTTP input, calls an action or model, and renders the legacy envelope.
+  - `actions/` holds reusable multi-step domain logic as package-level functions, one file per domain.
+  - `models/<model>.go` owns table names, SQL, CRUD, and relation queries.
+- Do not put table names or `db.Table(...)` outside `models/`. Actions may use `db.Transaction` and call models.
+- Simple single-table reads may call models directly from a handler. Multi-step writes, transactions, scheduler, rpc, and process-monitor calls belong in `actions/`.
+- `services/` is the Laravel Go dependency container only (`Services`, `New`, `From`). Do not put business logic there.
+- Infrastructure lives in `support/`:
+  - `support/api/` — legacy JSON envelope and request helpers.
+  - `support/auth/` — JWT, password hashing, and claims context.
+  - `support/ldap/` — LDAP settings and authentication.
+  - `support/scheduler/` — dynamic cron scheduler and task execution.
+  - `support/processmonitor/` — process-worker reconciliation.
+  - `support/rpc/` — gRPC client and generated protocol.
+- HTTP middleware lives in `middleware/` (`auth.go`, `operatelog.go`).
 - Web routes live in `routes/web.go`, API routes in `routes/api.go`, channel authorizers in `routes/channels.go`.
 
 ## Legacy compatibility
